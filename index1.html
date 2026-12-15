@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIIT Pulse — Vignan's Institute of Information Technology • Duvvada Campus Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #faf7f5;
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(251, 207, 232, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 92% 14%, rgba(199, 210, 254, 0.55) 0%, transparent 46%),
+        radial-gradient(circle at 82% 58%, rgba(167, 243, 208, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 14% 86%, rgba(253, 230, 138, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 52% 100%, rgba(221, 214, 254, 0.48) 0%, transparent 48%),
+        linear-gradient(155deg, #fffaf7 0%, #f7f4ff 52%, #f2fbf8 100%);
+      background-attachment: fixed;
+      color: #1e1b4b;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    img {
+      max-width: 100%;
+    }
+    [hidden]:not([hidden=until-found i]) {
+      display: none !important;
+    }
+
+    /* Custom subtle aesthetic scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(248, 250, 252, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(165, 180, 252, 0.55);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(129, 140, 248, 0.8);
+    }
+
+    .grad-text {
+      background: linear-gradient(135deg, #3730a3 0%, #be185d 52%, #0f766e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(80px);
+      z-index: 0;
+      animation: gentleDrift 16s ease-in-out infinite alternate;
+    }
+    .ambient-orb-1 {
+      width: 26rem;
+      height: 26rem;
+      top: -6rem;
+      left: -6rem;
+      background: rgba(244, 114, 182, 0.28);
+    }
+    .ambient-orb-2 {
+      width: 28rem;
+      height: 28rem;
+      bottom: 6%;
+      right: -7rem;
+      background: rgba(99, 102, 241, 0.24);
+      animation-delay: -6s;
+    }
+    @keyframes gentleDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(22px, 16px) scale(1.07); }
+    }
+
+    #live-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-color: rgba(255, 255, 255, 0.85) !important;
+      box-shadow:
+        0 10px 30px -10px rgba(49, 46, 129, 0.08),
+        0 1px 3px 0 rgba(49, 46, 129, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .glass-card:hover {
+      box-shadow:
+        0 20px 42px -14px rgba(79, 70, 229, 0.14),
+        0 2px 6px 0 rgba(219, 39, 119, 0.05),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .aesthetic-pill {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
+      box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.45);
+    }
+    .aesthetic-pill:hover {
+      box-shadow: 0 12px 24px -6px rgba(124, 58, 237, 0.55);
+      filter: brightness(1.04);
+    }
+
+    .touch-lift {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .touch-lift:hover {
+      transform: translateY(-2px);
+    }
+    .touch-lift:active {
+      transform: scale(0.97);
+    }
+
+    /* Viewport Preview Stage Sizing */
+    .viewport-stage {
+      transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .viewport-desktop {
+      max-width: 72rem;
+    }
+    .viewport-tablet {
+      max-width: 48rem;
+    }
+    .viewport-mobile {
+      max-width: 26rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Orbs & Live Particle Canvas -->
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+  <canvas id="live-bg-canvas"></canvas>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2 pointer-events-none"></div>
+
+  <!-- STUDENT SIGN-IN & REGISTRATION GATE -->
+  <section id="auth-gate" class="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-4 py-10 sm:px-8">
+    <!-- Top Brand Header -->
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="aesthetic-pill flex h-12 w-12 items-center justify-center rounded-2xl text-white">
+          <i data-lucide="sparkles" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <h1 class="grad-text text-2xl font-bold tracking-tight sm:text-3xl">VIIT Pulse</h1>
+          <p class="text-xs font-medium text-slate-600">Vignan's Institute of Information Technology • Duvvada Aesthetic Campus Sanctuary</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="hidden rounded-full border border-white/90 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-teal-800 shadow-sm backdrop-blur-md sm:inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Duvvada Campus Live
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-7 lg:grid-cols-12">
+      <!-- Auth Forms Card -->
+      <div class="glass-card rounded-3xl border p-6 sm:p-8 lg:col-span-7">
+        <!-- Auth Mode Tabs -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100/80 pb-4">
+          <div class="inline-flex rounded-2xl bg-indigo-50/70 p-1.5">
+            <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="rounded-xl bg-white px-4 py-1.5 text-xs font-bold text-indigo-950 shadow-sm transition">
+              Student Sign In
+            </button>
+            <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="rounded-xl px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-950 transition">
+              New Registration
+            </button>
+          </div>
+
+          <button type="button" onclick="quickGuestEnter()" class="touch-lift rounded-xl border border-indigo-200/80 bg-white/90 px-3.5 py-1.5 text-[11px] font-bold text-indigo-900 shadow-sm hover:bg-indigo-50 transition">
+            ✨ Preview Main Page
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="mb-1.5 block text-xs font-bold text-indigo-950">VIIT Roll Number or Institute Email</label>
+            <div class="relative">
+              <i data-lucide="id-card" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-400"></i>
+              <input type="text" id="login-id" required value="22L31A0542@vignaniit.edu.in" placeholder="e.g. 22L31A0542 or name@vignaniit.edu.in" class="w-full rounded-2xl border border-indigo-100 bg-white/90 py-3 pl-10 pr-4 text-sm text-indigo-950 shadow-inner placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <label class="text-xs font-bold text-indigo-950">Campus Sanctuary Passcode</label>
+              <span class="text-[11px] font-medium text-indigo-600">Demo pre-filled</span>
+            </div>
+            <div class="relative">
+              <i data-lucide="lock" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-400"></i>
+              <input type="password" id="login-pass" required value="viitpulse2026" placeholder="Enter your passcode" class="w-full rounded-2xl border border-indigo-100 bg-white/90 py-3 pl-10 pr-4 text-sm text-indigo-950 shadow-inner placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1 text-xs text-slate-600">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="h-4 w-4 rounded border-indigo-200 text-indigo-600 focus:ring-indigo-500" />
+              <span>Keep Duvvada GPS session active</span>
+            </label>
+            <span class="font-semibold text-teal-700">Verified SSO Ready</span>
+          </div>
+          <button type="submit" class="aesthetic-pill touch-lift flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold text-white transition">
+            <span>Enter VIIT Campus Feed</span>
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-indigo-950">Full Student Name</label>
+              <input type="text" id="reg-name" required placeholder="e.g. Ananya Sharma" class="w-full rounded-2xl border border-indigo-100 bg-white/90 px-3.5 py-2.5 text-sm text-indigo-950 shadow-inner placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-indigo-950">VIIT Roll Number</label>
+              <input type="text" id="reg-roll" required placeholder="e.g. 23L31A0518" class="w-full rounded-2xl border border-indigo-100 bg-white/90 px-3.5 py-2.5 font-mono text-sm text-indigo-950 uppercase shadow-inner placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-bold text-indigo-950">Department / Branch</label>
+              <select id="reg-branch" class="w-full rounded-2xl border border-indigo-100 bg-white/90 px-3.5 py-2.5 text-sm font-medium text-indigo-950 shadow-inner focus:border-indigo-400 focus:bg-white focus:outline-none">
+                <option value="CSE • 3rd Year">Computer Science (CSE)</option>
+                <option value="AI & DS • 2nd Year">AI & Data Science (AI&DS)</option>
+                <option value="IT • 3rd Year">Information Technology (IT)</option>
+                <option value="ECE • 2nd Year">Electronics & Comm. (ECE)</option>
+                <option value="EEE • 4th Year">Electrical & Electronics (EEE)</option>
+                <option value="MECH • 3rd Year">Mechanical Engineering (MECH)</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-bold text-indigo-950">Create Passcode</label>
+              <input type="password" id="reg-pass" required placeholder="Min. 6 characters" class="w-full rounded-2xl border border-indigo-100 bg-white/90 px-3.5 py-2.5 text-sm text-indigo-950 shadow-inner placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none" />
+            </div>
+          </div>
+          <button type="submit" class="aesthetic-pill touch-lift flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold text-white transition">
+            <i data-lucide="user-plus" class="h-4 w-4"></i>
+            <span>Register &amp; Launch VIIT Pulse</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Campus Overview Panel -->
+      <div class="glass-card flex flex-col justify-between rounded-3xl border p-6 sm:p-8 lg:col-span-5">
+        <div>
+          <h2 class="text-lg font-bold text-indigo-950">Duvvada Campus Zones</h2>
+          <p class="mt-1 text-xs text-slate-600">Curated campus stream, real-time GPS beacon, and confidential Anti Ragging support.</p>
+          <div id="login-zones-list" class="mt-4 space-y-2.5"></div>
+        </div>
+        <div class="mt-6 rounded-2xl border border-rose-200/70 bg-gradient-to-br from-rose-50/85 to-amber-50/75 p-4 text-xs text-slate-700">
+          <p class="flex items-center gap-1.5 font-bold text-rose-950">
+            <i data-lucide="shield-check" class="h-4 w-4 text-rose-600"></i>
+            <span>Together We Look Out for Each Other</span>
+          </p>
+          <p class="mt-1 leading-relaxed text-slate-600">No one walks alone on campus. Reach out anytime for help, lost belongings, or Anti Ragging support.</p>
+          <p class="mt-2 font-mono text-[11px] text-slate-500">17.7101° N, 83.1656° E • Beside VSEZ, Duvvada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-PAGE MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="relative z-10 hidden min-h-screen w-full py-5 px-3 sm:px-7">
+    <div id="viewport-frame" class="viewport-stage viewport-desktop mx-auto w-full">
+
+      <!-- Top Navigation Bar -->
+      <header class="glass-card mb-6 flex flex-wrap items-center justify-between gap-3 rounded-3xl border px-4 py-3.5 sm:px-6">
+        <div class="flex items-center gap-3">
+          <div class="aesthetic-pill flex h-11 w-11 items-center justify-center rounded-2xl text-white">
+            <i data-lucide="sparkles" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-editorial grad-text text-lg font-bold tracking-tight sm:text-xl">VIIT Pulse</span>
+              <span id="active-user-badge" class="hidden rounded-full border border-indigo-200/80 bg-indigo-50/90 px-2.5 py-0.5 text-xs font-bold text-indigo-700 sm:inline-block"></span>
+            </div>
+            <p id="active-user-meta" class="text-xs text-slate-600"></p>
+          </div>
+        </div>
+
+        <!-- Screen Size Preview Switcher (All Screens) -->
+        <div class="flex items-center gap-1 rounded-2xl border border-indigo-100/80 bg-indigo-50/60 p-1" role="group" aria-label="Preview screen size">
+          <button type="button" id="vp-btn-desktop" onclick="setViewportPreview('desktop')" class="inline-flex items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-xs font-bold text-indigo-950 shadow-sm transition">
+            <i data-lucide="monitor" class="h-3.5 w-3.5"></i>
+            <span class="hidden sm:inline">Desktop</span>
+          </button>
+          <button type="button" id="vp-btn-tablet" onclick="setViewportPreview('tablet')" class="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-950 transition">
+            <i data-lucide="tablet" class="h-3.5 w-3.5"></i>
+            <span class="hidden sm:inline">Tablet</span>
+          </button>
+          <button type="button" id="vp-btn-mobile" onclick="setViewportPreview('mobile')" class="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-950 transition">
+            <i data-lucide="smartphone" class="h-3.5 w-3.5"></i>
+            <span class="hidden sm:inline">Mobile</span>
+          </button>
+        </div>
+
+        <!-- Check-In & Log Out -->
+        <div class="flex items-center gap-2">
+          <select id="checkin-select" onchange="handleCheckinChange(event)" aria-label="Campus Block Check-in" class="rounded-2xl border border-indigo-100 bg-white/90 px-3.5 py-2 text-xs font-semibold text-indigo-950 shadow-sm focus:border-indigo-500 focus:outline-none">
+          </select>
+          <button type="button" onclick="openLogoutModal()" class="touch-lift inline-flex items-center gap-1.5 rounded-2xl border border-rose-200/80 bg-rose-50/90 px-3.5 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100 transition">
+            <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+            <span>Log Out</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Full-Width Campus Block Strip -->
+      <section class="glass-card mb-6 rounded-3xl border p-5 sm:p-6">
+        <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-indigo-950 sm:text-lg">VIIT Campus Blocks</h2>
+            <p class="text-xs text-slate-600">Select a campus wing to filter live updates and center your Duvvada map</p>
+          </div>
+          <button type="button" id="btn-all-zones" onclick="selectZone('all')" class="touch-lift rounded-xl bg-indigo-950 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-900 transition">
+            All Blocks
+          </button>
+        </div>
+        <div id="zone-strip" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+      </section>
+
+      <!-- Full-Page Stacked Sections -->
+      <main class="space-y-7">
+
+        <!-- 1. Post Composer -->
+        <section class="glass-card rounded-3xl border p-5 sm:p-7">
+          <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-lg font-bold text-indigo-950">Share a Campus Moment</h2>
+              <span class="inline-flex items-center gap-1 rounded-full border border-indigo-200/80 bg-indigo-50/90 px-3 py-0.5 text-[11px] font-bold text-indigo-700">
+                <i data-lucide="bot" class="h-3 w-3"></i>
+                <span>AI Guardian • 50/100 Min Gate</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+              <i data-lucide="shield-alert" class="h-3.5 w-3.5 text-rose-500"></i>
+              <span>Posts below 50/100 are blocked or auto-purged within 2 mins</span>
+            </span>
+          </div>
+
+          <form id="post-form" onsubmit="handleCreatePost(event)" class="space-y-3.5">
+            <div
+              id="composer-dropzone"
+              ondragover="handleComposerDragOver(event)"
+              ondragleave="handleComposerDragLeave(event)"
+              ondrop="handleComposerDrop(event)"
+              class="rounded-2xl border border-indigo-100/90 bg-white/85 p-3 shadow-inner transition focus-within:border-indigo-400 focus-within:bg-white"
+            >
+              <textarea
+                id="post-content"
+                rows="3"
+                oninput="clearComposerAiReview()"
+                onpaste="handleComposerPaste(event)"
+                placeholder="Share a warm campus update, helpful note, lost &amp; found item, or Anti Ragging support alert... (Tip: paste or drag &amp; drop a photo!)"
+                class="w-full resize-none border-0 bg-transparent p-1 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none"
+              ></textarea>
+
+              <!-- Hidden File Picker -->
+              <input
+                type="file"
+                id="post-image-input"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                onchange="handleImageFileSelect(event)"
+                class="hidden"
+              />
+
+              <!-- Optional Image URL Input Drawer -->
+              <div id="composer-url-drawer" class="mt-2 hidden items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-2">
+                <i data-lucide="link" class="h-4 w-4 shrink-0 text-indigo-500"></i>
+                <input
+                  type="url"
+                  id="post-image-url-input"
+                  placeholder="Paste direct image URL (https://...)"
+                  class="w-full bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onclick="applyImageUrl()"
+                  class="shrink-0 rounded-lg bg-indigo-950 px-3 py-1 text-[11px] font-bold text-white hover:bg-indigo-800"
+                >
+                  Attach
+                </button>
+              </div>
+
+              <!-- Live Attached Image Preview Card -->
+              <div id="composer-image-preview" class="mt-3 hidden rounded-2xl border border-indigo-100 bg-indigo-50/40 p-3">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div class="relative h-28 w-full shrink-0 overflow-hidden rounded-xl border border-white bg-white shadow-sm sm:w-36">
+                    <img id="composer-preview-img" src="" alt="Selected upload preview" class="h-full w-full object-cover" />
+                  </div>
+                  <div class="flex-1 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p id="composer-preview-name" class="text-xs font-bold text-indigo-950">campus-photo.jpg</p>
+                        <p id="composer-preview-meta" class="text-[11px] text-slate-500">Ready to attach</p>
+                      </div>
+                      <button
+                        type="button"
+                        onclick="removeAttachedImage()"
+                        aria-label="Remove attached image"
+                        class="inline-flex h-7 w-7 items-center justify-center rounded-xl border border-rose-200 bg-white text-rose-600 shadow-sm hover:bg-rose-50"
+                      >
+                        <i data-lucide="x" class="h-3.5 w-3.5"></i>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      id="post-image-caption"
+                      maxlength="140"
+                      placeholder="Optional photo caption or evidence note (e.g. Found near Library 2nd floor)..."
+                      class="w-full rounded-xl border border-indigo-100 bg-white/95 px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline AI Guardian Evaluation Box -->
+            <div id="composer-ai-feedback" class="hidden rounded-2xl border p-3.5 text-xs transition-all"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onclick="triggerImageFilePicker()"
+                  class="touch-lift inline-flex items-center gap-1.5 rounded-2xl border border-indigo-200/90 bg-white/95 px-3.5 py-2 text-xs font-bold text-indigo-900 shadow-sm hover:bg-indigo-50"
+                >
+                  <i data-lucide="image-plus" class="h-4 w-4 text-fuchsia-600"></i>
+                  <span>Upload Photo</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="toggleImageUrlDrawer()"
+                  class="touch-lift inline-flex items-center gap-1.5 rounded-2xl border border-indigo-100 bg-white/85 px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-white hover:text-indigo-950"
+                >
+                  <i data-lucide="link-2" class="h-3.5 w-3.5 text-indigo-500"></i>
+                  <span class="hidden sm:inline">Image URL</span>
+                </button>
+
+                <select id="post-category" onchange="handleCategoryChange()" aria-label="Post Category" class="rounded-2xl border border-indigo-100 bg-white/90 px-3.5 py-2 text-xs font-semibold text-indigo-950 shadow-sm focus:border-indigo-400 focus:outline-none">
+                  <option value="Campus Update">✨ Campus Update</option>
+                  <option value="Study & Labs">💻 Study &amp; Labs</option>
+                  <option value="Lost & Found">🎒 Lost &amp; Found</option>
+                  <option value="Event & Club">🎉 Event & Club</option>
+                  <option value="Anti Ragging">🛡️ Anti Ragging (Confidential)</option>
+                </select>
+
+                <select id="post-zone" aria-label="Campus Block" class="rounded-2xl border border-indigo-100 bg-white/90 px-3.5 py-2 text-xs font-semibold text-indigo-950 shadow-sm focus:border-indigo-400 focus:outline-none">
+                </select>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-ai-review-draft" onclick="handleReviewDraftWithAI()" class="touch-lift inline-flex items-center gap-1.5 rounded-2xl border border-indigo-200 bg-indigo-50/90 px-4 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-100 transition sm:text-sm">
+                  <i data-lucide="bot" class="h-4 w-4"></i>
+                  <span>Review with AI Agent</span>
+                </button>
+                <button type="submit" id="btn-publish-post" class="aesthetic-pill touch-lift inline-flex items-center gap-2 rounded-2xl px-5 py-2 text-xs font-bold text-white transition sm:text-sm">
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  <span>Publish Post</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. Live Campus Feed -->
+        <section class="glass-card rounded-3xl border p-5 sm:p-7">
+          <!-- AI Guardian Status & Policy Summary Bar -->
+          <div class="mb-5 rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-fuchsia-50/60 to-teal-50/75 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-indigo-600 shadow-sm">
+                  <i data-lucide="shield-check" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-base font-bold text-indigo-950 sm:text-lg">Live Duvvada Campus Feed</h2>
+                    <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">AI Moderated</span>
+                  </div>
+                  <p id="feed-subtitle" class="text-xs text-slate-600">Showing all verified student posts across Vignan's IIT Duvvada</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span id="stat-verified-count" class="rounded-xl border border-white bg-white/80 px-3 py-1.5 font-bold text-indigo-900 shadow-sm">0 Verified Posts</span>
+                <span id="stat-avg-score" class="rounded-xl border border-white bg-white/80 px-3 py-1.5 font-bold text-teal-800 shadow-sm">Avg AI Score: 88/100</span>
+              </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-filters" class="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-indigo-100/70 pt-3"></div>
+          </div>
+
+          <!-- Feed List -->
+          <div id="feed-list" class="space-y-4"></div>
+        </section>
+
+        <!-- 3. Full-Page Interactive VIIT Duvvada Google Map & Live User GPS Tracker -->
+        <section class="glass-card rounded-3xl border p-5 sm:p-7">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-indigo-950 sm:text-xl">VIIT Duvvada Google Map &amp; Live User GPS</h2>
+              <p id="gps-status-text" class="text-xs text-slate-600">GPS tracker ready — enable location permission to pinpoint your live position on Google Maps</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="locateUserGPS()" class="aesthetic-pill touch-lift inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-bold text-white shadow-sm">
+                <i data-lucide="navigation" class="h-3.5 w-3.5"></i>
+                <span>Pinpoint Live GPS</span>
+              </button>
+              <a id="external-maps-link" href="https://www.google.com/maps/search/?api=1&query=17.7101,83.1656" target="_blank" rel="noopener noreferrer" class="touch-lift inline-flex items-center gap-1.5 rounded-2xl border border-indigo-200 bg-white/90 px-3.5 py-2 text-xs font-bold text-indigo-900 shadow-sm hover:bg-indigo-50">
+                <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+                <span>Open Full Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <!-- Embedded Google Map Frame -->
+            <div class="overflow-hidden rounded-2xl border border-indigo-100 bg-slate-100 shadow-inner lg:col-span-8">
+              <iframe
+                id="viit-map-iframe"
+                title="Vignan's Institute of Information Technology Duvvada Campus Map"
+                src="https://maps.google.com/maps?q=17.7101,83.1656&z=17&output=embed"
+                class="h-72 w-full border-0 sm:h-80"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+
+            <!-- Live Telemetry & Zone Coordinates Card -->
+            <div class="flex flex-col justify-between rounded-2xl border border-indigo-100/90 bg-white/80 p-4 sm:p-5 lg:col-span-4">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="rounded-lg bg-indigo-50 px-2.5 py-1 font-mono text-[11px] font-bold text-indigo-700" id="map-selected-code">VIIT-ALL</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Telemetry Active
+                  </span>
+                </div>
+                <h3 id="map-selected-title" class="mt-3 text-base font-bold text-indigo-950">Vignan's IIT Central Campus</h3>
+                <p id="map-selected-desc" class="mt-1 text-xs leading-relaxed text-slate-600">Beside VSEZ, Kapuluppada / Duvvada, Visakhapatnam, Andhra Pradesh 530049.</p>
+
+                <div class="mt-4 space-y-2 rounded-xl border border-indigo-100/70 bg-indigo-50/40 p-3 text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Target Coordinates:</span>
+                    <span id="map-target-coords" class="font-mono font-bold text-indigo-950">17.7101° N, 83.1656° E</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Your GPS Fix:</span>
+                    <span id="user-gps-coords" class="font-mono font-semibold text-teal-800">Awaiting fix...</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-500">Distance to Block:</span>
+                    <span id="user-gps-distance" class="font-bold text-indigo-700">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-indigo-100/80 flex items-center justify-between text-[11px] text-slate-500">
+                <span>Checked in: <strong id="map-checkin-label" class="text-indigo-950">CSE &amp; IT Cyber Block</strong></span>
+                <button type="button" onclick="simulateCampusBeacon()" class="font-bold text-indigo-600 hover:underline">Simulate Campus Fix</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Officials Space and Private Reports -->
+        <section id="officials-section" class="glass-card rounded-3xl border p-5 sm:p-7">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-indigo-950 sm:text-xl">Officials &amp; Private Reports</h2>
+              <p class="text-xs text-slate-600">Anti Ragging posts are strictly confidential — hidden from other students and accessible only to you and verified VIIT Officials.</p>
+            </div>
+            <div id="official-access-controls" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+
+          <div id="confidential-reports-list" class="space-y-3"></div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-8 pb-6 text-center text-xs text-slate-500">
+        <p class="font-semibold text-indigo-950/80">VIIT Pulse • Vignan's Institute of Information Technology (Autonomous), Duvvada, Visakhapatnam</p>
+        <p class="mt-1">AI Guardian Protected Campus Sanctuary • Anti-Ragging Helpline: 1800-180-5522</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- LOGOUT CONFIRMATION MODAL -->
+  <div id="logout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/40 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-sm rounded-3xl border bg-white/95 p-6 shadow-2xl">
+      <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
+        <i data-lucide="log-out" class="h-6 w-6"></i>
+      </div>
+      <h3 class="mt-4 font-editorial text-xl font-bold text-indigo-950">Leave Campus Sanctuary?</h3>
+      <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Your Duvvada GPS check-in will pause until you sign back in with your VIIT Roll Number.</p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeLogoutModal()" class="rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
+          Stay Connected
+        </button>
+        <button type="button" onclick="confirmLogout()" class="rounded-2xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-700">
+          Confirm Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div id="image-lightbox-modal" onclick="closeImageLightbox(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/80 p-4 backdrop-blur-md">
+    <div onclick="event.stopPropagation()" class="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl border border-white/25 bg-slate-950/90 p-3 shadow-2xl">
+      <button
+        type="button"
+        onclick="closeImageLightbox()"
+        aria-label="Close full image preview"
+        class="absolute right-5 top-5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-md transition hover:bg-rose-600"
+      >
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Expanded campus upload" class="mx-auto max-h-[76vh] w-auto rounded-2xl object-contain" />
+      <div id="lightbox-caption-bar" class="mt-2.5 flex items-center justify-between gap-2 px-2 pb-1 text-xs text-slate-200">
+        <p id="lightbox-caption-text" class="font-medium"></p>
+        <span class="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-indigo-200">VIIT Pulse Verified Media</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CAMPUS ZONES, CATEGORIES, INITIAL POSTS & CORE UTILITIES
+    // =========================================================================
+    const VIIT_ZONES = [
+      { id: 'cse', code: 'VIIT-CSE', name: 'CSE & IT Cyber Block', desc: 'AI/ML Labs, Coding Clubs & 3rd Floor Seminar Hall', lat: 17.7105, lng: 83.1659 },
+      { id: 'lib', code: 'VIIT-LIB', name: 'Central Knowledge Library', desc: 'Digital E-Library, Quiet Reading Pods & Reference Wing', lat: 17.7101, lng: 83.1654 },
+      { id: 'admin', code: 'VIIT-ADM', name: 'Main Administrative Block', desc: 'Dean Office, Exam Cell, Admissions & Student Helpdesk', lat: 17.7098, lng: 83.1656 },
+      { id: 'ece', code: 'VIIT-ECE', name: 'ECE & Robotics Wing', desc: 'VLSI Lab, IoT Tinkering Studio & Electronics Workshop', lat: 17.7107, lng: 83.1652 },
+      { id: 'cafe', code: 'VIIT-CAF', name: 'Vignan Food Court & Gazebo', desc: 'Main Canteen, Fresh Juice Counter & Outdoor Amphitheater', lat: 17.7096, lng: 83.1661 },
+      { id: 'gate', code: 'VIIT-BUS', name: 'Duvvada Main Gate & Bus Bay', desc: 'VSEZ Road Entrance, College Transport & Security Post', lat: 17.7093, lng: 83.1655 }
+    ];
+
+    const FEED_CATEGORIES = [
+      'All',
+      'Campus Update',
+      'Study & Labs',
+      'Lost & Found',
+      'Event & Club',
+      'Anti Ragging'
+    ];
+
+    const INITIAL_POSTS = [
+      {
+        id: 'post-seed-1',
+        authorName: 'Karthikeya Rao',
+        authorRoll: '22L31A0589',
+        authorDept: 'CSE • 3rd Year',
+        zoneId: 'cse',
+        category: 'Study & Labs',
+        content: 'Full-Stack & Cloud Lab systems in Cyber Block Lab-4 have been updated with Docker Desktop and Node 22. Extra Ethernet cables are available with the lab assistant!',
+        imageDataUrl: null,
+        imageCaption: null,
+        timestamp: '18 mins ago',
+        aiScore: 94,
+        aiNote: 'Verified constructive academic update for VIIT CSE & IT students.',
+        likes: 19,
+        likedByMe: false,
+        comments: [
+          { author: 'Sneha M (IT)', text: 'Super helpful, thank you for checking before our afternoon batch!' }
+        ],
+        officialStatus: null
+      },
+      {
+        id: 'post-seed-2',
+        authorName: 'Meghana Devi',
+        authorRoll: '23L31A0415',
+        authorDept: 'ECE • 2nd Year',
+        zoneId: 'lib',
+        category: 'Lost & Found',
+        content: 'Found a navy blue Casio fx-991EX scientific calculator left on Table 6 near the 2nd-floor periodicals section in Central Library. Handed it safely to the main issue counter.',
+        imageDataUrl: null,
+        imageCaption: null,
+        timestamp: '42 mins ago',
+        aiScore: 96,
+        aiNote: 'High-trust community lost & found assistance.',
+        likes: 31,
+        likedByMe: true,
+        comments: [],
+        officialStatus: null
+      },
+      {
+        id: 'post-seed-3',
+        authorName: 'Rohan Varma',
+        authorRoll: '21L31A1234',
+        authorDept: 'IT • 4th Year',
+        zoneId: 'cafe',
+        category: 'Event & Club',
+        content: 'ACM & Google Developer Student Club warm-up meetup starts at 4:15 PM near the Gazebo lawn! All 1st and 2nd year students are warmly invited—no prior coding experience required.',
+        imageDataUrl: null,
+        imageCaption: null,
+        timestamp: '1 hr ago',
+        aiScore: 91,
+        aiNote: 'Inclusive campus club announcement.',
+        likes: 27,
+        likedByMe: false,
+        comments: [],
+        officialStatus: null
+      }
+    ];
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(title, message, tone = 'indigo') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toneClasses = {
+        emerald: 'border-emerald-200 bg-white/95 text-emerald-950',
+        rose: 'border-rose-200 bg-white/95 text-rose-950',
+        amber: 'border-amber-200 bg-white/95 text-amber-950',
+        indigo: 'border-indigo-200 bg-white/95 text-indigo-950'
+      };
+
+      const badgeColors = {
+        emerald: 'bg-emerald-500',
+        rose: 'bg-rose-500',
+        amber: 'bg-amber-500',
+        indigo: 'bg-indigo-600'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-start gap-2.5 rounded-2xl border p-3.5 shadow-xl backdrop-blur-md transition-all duration-300 ${toneClasses[tone] || toneClasses.indigo}`;
+      toast.innerHTML = `
+        <span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${badgeColors[tone] || badgeColors.indigo}"></span>
+        <div class="text-xs">
+          <p class="font-bold">${escapeHtml(title)}</p>
+          <p class="mt-0.5 text-slate-600">${escapeHtml(message)}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      user: null,
+      selectedZone: 'all',
+      selectedCategory: 'All',
+      checkedInZone: 'cse',
+      officialMode: false,
+      userGps: null,
+      draftImage: null,
+      posts: [...INITIAL_POSTS]
+    };
+
+    // =========================================================================
+    // 2B. COMPOSER IMAGE UPLOAD, COMPRESSION, DRAG/DROP & LIGHTBOX
+    // =========================================================================
+    function triggerImageFilePicker() {
+      const input = document.getElementById('post-image-input');
+      if (input) input.click();
+    }
+
+    function toggleImageUrlDrawer() {
+      const drawer = document.getElementById('composer-url-drawer');
+      if (!drawer) return;
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      drawer.classList.toggle('flex', isHidden);
+      if (isHidden) {
+        document.getElementById('post-image-url-input')?.focus();
+      }
+      refreshIcons();
+    }
+
+    function handleComposerDragOver(event) {
+      event.preventDefault();
+      const dz = document.getElementById('composer-dropzone');
+      if (dz) dz.classList.add('border-indigo-500', 'bg-indigo-50/40');
+    }
+
+    function handleComposerDragLeave(event) {
+      event.preventDefault();
+      const dz = document.getElementById('composer-dropzone');
+      if (dz) dz.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+    }
+
+    function handleComposerDrop(event) {
+      event.preventDefault();
+      handleComposerDragLeave(event);
+      const files = event.dataTransfer?.files;
+      if (files && files.length > 0) {
+        processSelectedImageFile(files[0]);
+      }
+    }
+
+    function handleComposerPaste(event) {
+      const items = event.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            event.preventDefault();
+            processSelectedImageFile(file);
+            break;
+          }
+        }
+      }
+    }
+
+    function handleImageFileSelect(event) {
+      const file = event.target.files?.[0];
+      if (file) {
+        processSelectedImageFile(file);
+      }
+    }
+
+    function processSelectedImageFile(file) {
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('Unsupported File', 'Please select a valid PNG, JPG, WEBP, or GIF image.', 'rose');
+        return;
+      }
+
+      const maxBytes = 5 * 1024 * 1024; // 5 MB limit
+      if (file.size > maxBytes) {
+        showToast('Image Too Large', 'Please choose an image smaller than 5 MB.', 'rose');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const rawDataUrl = e.target.result;
+        if (file.type === 'image/gif') {
+          setComposerDraftImage({
+            dataUrl: rawDataUrl,
+            name: file.name || 'campus-animation.gif',
+            meta: `GIF • ${(file.size / 1024).toFixed(0)} KB`
+          });
+          return;
+        }
+
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 1280;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedUrl = canvas.toDataURL('image/jpeg', 0.84);
+          const approxKb = Math.round((compressedUrl.length * 3) / 4 / 1024);
+
+          setComposerDraftImage({
+            dataUrl: compressedUrl,
+            name: file.name || 'campus-photo.jpg',
+            meta: `${width}×${height}px • ${approxKb} KB optimized`
+          });
+        };
+        img.onerror = function () {
+          showToast('Image Error', 'Could not decode the selected image file.', 'rose');
+        };
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyImageUrl() {
+      const urlInput = document.getElementById('post-image-url-input');
+      const url = urlInput ? urlInput.value.trim() : '';
+      if (!url || !/^https?:\/\//i.test(url)) {
+        showToast('Invalid Image URL', 'Please enter a valid http:// or https:// image link.', 'rose');
+        return;
+      }
+
+      const probe = new Image();
+      probe.onload = function () {
+        setComposerDraftImage({
+          dataUrl: url,
+          name: url.split('/').pop().split('?')[0] || 'linked-campus-image.jpg',
+          meta: `${probe.naturalWidth}×${probe.naturalHeight}px • External URL`
+        });
+        urlInput.value = '';
+        const drawer = document.getElementById('composer-url-drawer');
+        if (drawer) {
+          drawer.classList.add('hidden');
+          drawer.classList.remove('flex');
+        }
+      };
+      probe.onerror = function () {
+        showToast('Image Unreachable', 'Could not load an image from that URL. Try uploading a local file instead.', 'rose');
+      };
+      probe.src = url;
+    }
+
+    function setComposerDraftImage(imageObj) {
+      appState.draftImage = imageObj;
+      const previewCard = document.getElementById('composer-image-preview');
+      const previewImg = document.getElementById('composer-preview-img');
+      const previewName = document.getElementById('composer-preview-name');
+      const previewMeta = document.getElementById('composer-preview-meta');
+
+      if (previewCard && previewImg) {
+        previewImg.src = imageObj.dataUrl;
+        previewName.textContent = imageObj.name;
+        previewMeta.textContent = imageObj.meta;
+        previewCard.classList.remove('hidden');
+      }
+      clearComposerAiReview();
+      refreshIcons();
+      showToast('Photo Attached', `${imageObj.name} is ready for your post.`, 'emerald');
+    }
+
+    function removeAttachedImage() {
+      appState.draftImage = null;
+      const fileInput = document.getElementById('post-image-input');
+      const captionInput = document.getElementById('post-image-caption');
+      const previewCard = document.getElementById('composer-image-preview');
+
+      if (fileInput) fileInput.value = '';
+      if (captionInput) captionInput.value = '';
+      if (previewCard) previewCard.classList.add('hidden');
+      clearComposerAiReview();
+    }
+
+    function openImageLightbox(src, caption) {
+      const modal = document.getElementById('image-lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const capText = document.getElementById('lightbox-caption-text');
+      if (!modal || !img) return;
+
+      img.src = src;
+      capText.textContent = caption || 'VIIT Duvvada Campus Attachment';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeImageLightbox(event) {
+      if (event && event.target && event.target.id !== 'image-lightbox-modal') return;
+      const modal = document.getElementById('image-lightbox-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // =========================================================================
+    // 4. AUTHENTICATION & SESSION HANDLERS
+    // =========================================================================
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('register-form').classList.toggle('hidden', isLogin);
+
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+      tabLogin.className = isLogin
+        ? 'rounded-xl bg-white px-4 py-1.5 text-xs font-bold text-indigo-950 shadow-sm transition'
+        : 'rounded-xl px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-950 transition';
+      tabReg.className = !isLogin
+        ? 'rounded-xl bg-white px-4 py-1.5 text-xs font-bold text-indigo-950 shadow-sm transition'
+        : 'rounded-xl px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-950 transition';
+    }
+
+    function enterAppWithUser(userObj) {
+      appState.user = userObj;
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('active-user-badge').textContent = userObj.roll;
+      document.getElementById('active-user-meta').textContent = `${userObj.name} • ${userObj.dept} • Duvvada Campus`;
+
+      populateSelectDropdowns();
+      renderAll();
+      refreshIcons();
+      showToast(`Welcome, ${userObj.name}!`, 'Connected to VIIT Duvvada Campus Sanctuary.', 'emerald');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const rawId = document.getElementById('login-id').value.trim();
+      const roll = rawId.split('@')[0].toUpperCase() || '22L31A0542';
+      enterAppWithUser({
+        name: 'Aditya Vardhan',
+        roll: roll,
+        dept: 'CSE • 3rd Year'
+      });
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const name = document.getElementById('reg-name').value.trim() || 'VIIT Student';
+      const roll = document.getElementById('reg-roll').value.trim().toUpperCase() || '23L31A0518';
+      const dept = document.getElementById('reg-branch').value;
+      enterAppWithUser({ name, roll, dept });
+    }
+
+    function quickGuestEnter() {
+      enterAppWithUser({
+        name: 'Priya Darshini',
+        roll: '22L31A0542',
+        dept: 'CSE • 3rd Year'
+      });
+    }
+
+    function openLogoutModal() {
+      const modal = document.getElementById('logout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closeLogoutModal() {
+      const modal = document.getElementById('logout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmLogout() {
+      closeLogoutModal();
+      appState.user = null;
+      appState.officialMode = false;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      showToast('Signed Out', 'You have safely exited VIIT Pulse.', 'indigo');
+    }
+
+    // =========================================================================
+    // 5. VIEWPORT PREVIEW SWITCHER & ZONE SELECTION
+    // =========================================================================
+    function setViewportPreview(mode) {
+      const frame = document.getElementById('viewport-frame');
+      if (!frame) return;
+      frame.classList.remove('viewport-desktop', 'viewport-tablet', 'viewport-mobile');
+      frame.classList.add(`viewport-${mode}`);
+
+      ['desktop', 'tablet', 'mobile'].forEach(m => {
+        const btn = document.getElementById(`vp-btn-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? 'inline-flex items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-xs font-bold text-indigo-950 shadow-sm transition'
+          : 'inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-950 transition';
+      });
+    }
+
+    function populateSelectDropdowns() {
+      const checkinSelect = document.getElementById('checkin-select');
+      const postZoneSelect = document.getElementById('post-zone');
+
+      const optionsHtml = VIIT_ZONES.map(z =>
+        `<option value="${z.id}" ${z.id === appState.checkedInZone ? 'selected' : ''}>📍 ${escapeHtml(z.name)}</option>`
+      ).join('');
+
+      if (checkinSelect) checkinSelect.innerHTML = optionsHtml;
+      if (postZoneSelect) {
+        postZoneSelect.innerHTML = VIIT_ZONES.map(z =>
+          `<option value="${z.id}">${escapeHtml(z.code)} • ${escapeHtml(z.name)}</option>`
+        ).join('');
+      }
+    }
+
+    function handleCheckinChange(event) {
+      appState.checkedInZone = event.target.value;
+      const zone = VIIT_ZONES.find(z => z.id === appState.checkedInZone);
+      if (zone) {
+        document.getElementById('map-checkin-label').textContent = zone.name;
+        showToast('Campus Check-In Updated', `You are now checked in at ${zone.name}.`, 'indigo');
+      }
+    }
+
+    function selectZone(zoneId) {
+      appState.selectedZone = zoneId;
+      const allBtn = document.getElementById('btn-all-zones');
+      if (allBtn) {
+        allBtn.className = zoneId === 'all'
+          ? 'touch-lift rounded-xl bg-indigo-950 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition'
+          : 'touch-lift rounded-xl border border-indigo-200 bg-white px-3.5 py-1.5 text-xs font-bold text-indigo-950 hover:bg-indigo-50 transition';
+      }
+      updateMapForZone(zoneId);
+      renderZoneStrip();
+      renderFeed();
+    }
+
+    // =========================================================================
+    // 6. AI GUARDIAN QUALITY GATE (50/100 MINIMUM THRESHOLD)
+    // =========================================================================
+    function evaluateContentWithAIGuardian(text, category, hasImage = false) {
+      const clean = text.trim();
+      if (!clean && !hasImage) {
+        return { score: 0, passed: false, reason: 'Draft is empty. Write a helpful campus update or attach a photo first.' };
+      }
+
+      const lower = clean.toLowerCase();
+      const toxicWords = ['idiot', 'stupid', 'hate', 'trash', 'shut up', 'bully', 'fake', 'spam', 'loser', 'dumb', 'kill', 'harass'];
+      const hasToxic = toxicWords.some(w => lower.includes(w));
+
+      if (hasToxic && category !== 'Anti Ragging') {
+        return {
+          score: 22,
+          passed: false,
+          reason: 'Blocked by AI Guardian (Score: 22/100). Disrespectful or hostile phrasing violates VIIT Sanctuary standards.'
+        };
+      }
+
+      if (clean.length < 18 && !hasImage) {
+        return {
+          score: 38,
+          passed: false,
+          reason: 'Blocked by AI Guardian (Score: 38/100). Please add a bit more helpful context (at least 18 characters).'
+        };
+      }
+
+      let score = 68;
+      if (clean.length >= 45) score += 10;
+      if (clean.length >= 90) score += 8;
+      if (hasImage) score += 9;
+
+      const helpfulKeywords = ['lab', 'library', 'found', 'lost', 'help', 'hackathon', 'bus', 'notes', 'event', 'workshop', 'counter', 'floor', 'gate', 'thank', 'safe', 'support', 'ragging'];
+      const matches = helpfulKeywords.filter(k => lower.includes(k)).length;
+      score += Math.min(12, matches * 4);
+
+      if (category === 'Anti Ragging') {
+        score = Math.max(score, hasImage ? 99 : 92);
+      }
+
+      score = Math.min(99, score);
+      return {
+        score,
+        passed: score >= 50,
+        reason: category === 'Anti Ragging'
+          ? `Verified Confidential Safety Alert (${score}/100)${hasImage ? ' with visual evidence' : ''}. Will be routed privately to VIIT Anti-Ragging Officials.`
+          : `Approved by AI Guardian (${score}/100). Constructive, respectful${hasImage ? ', with verified campus photo' : ''}, and relevant to VIIT Duvvada.`
+      };
+    }
+
+    function clearComposerAiReview() {
+      const box = document.getElementById('composer-ai-feedback');
+      if (box) box.classList.add('hidden');
+    }
+
+    function handleCategoryChange() {
+      const cat = document.getElementById('post-category').value;
+      const box = document.getElementById('composer-ai-feedback');
+      if (cat === 'Anti Ragging') {
+        box.className = 'rounded-2xl border border-rose-200 bg-rose-50/90 p-3.5 text-xs text-rose-900';
+        box.innerHTML = `<strong>🛡️ Confidential Mode Active:</strong> Anti Ragging posts are never shown on the public student feed. Only you and verified VIIT Officials can view them.`;
+        box.classList.remove('hidden');
+      } else {
+        clearComposerAiReview();
+      }
+    }
+
+    function handleReviewDraftWithAI() {
+      const text = document.getElementById('post-content').value;
+      const category = document.getElementById('post-category').value;
+      const result = evaluateContentWithAIGuardian(text, category, Boolean(appState.draftImage));
+
+      const box = document.getElementById('composer-ai-feedback');
+      box.className = result.passed
+        ? 'rounded-2xl border border-emerald-200 bg-emerald-50/90 p-3.5 text-xs text-emerald-950'
+        : 'rounded-2xl border border-rose-200 bg-rose-50/90 p-3.5 text-xs text-rose-950';
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold">${result.passed ? '✅ AI Guardian Passed' : '⛔ Below 50/100 Minimum Gate'}</span>
+          <span class="rounded-lg bg-white px-2.5 py-0.5 font-mono font-bold shadow-sm">${result.score}/100</span>
+        </div>
+        <p class="mt-1">${escapeHtml(result.reason)}</p>
+      `;
+      box.classList.remove('hidden');
+    }
+
+    function handleCreatePost(event) {
+      event.preventDefault();
+      if (!appState.user) return;
+
+      const textarea = document.getElementById('post-content');
+      const captionInput = document.getElementById('post-image-caption');
+      const category = document.getElementById('post-category').value;
+      const zoneId = document.getElementById('post-zone').value;
+      const text = textarea.value.trim();
+      const hasImage = Boolean(appState.draftImage);
+
+      const evalResult = evaluateContentWithAIGuardian(text, category, hasImage);
+      if (!evalResult.passed) {
+        handleReviewDraftWithAI();
+        showToast('AI Guardian Blocked Post', `Score ${evalResult.score}/100 is below the 50/100 threshold.`, 'rose');
+        return;
+      }
+
+      const imageCaption = captionInput ? captionInput.value.trim() : '';
+      const newPost = {
+        id: 'post-' + Date.now(),
+        authorName: appState.user.name,
+        authorRoll: appState.user.roll,
+        authorDept: appState.user.dept,
+        zoneId,
+        category,
+        content: text || (imageCaption ? imageCaption : 'Shared a campus snapshot from VIIT Duvvada.'),
+        imageDataUrl: hasImage ? appState.draftImage.dataUrl : null,
+        imageCaption: hasImage ? (imageCaption || appState.draftImage.name) : null,
+        timestamp: 'Just now',
+        aiScore: evalResult.score,
+        aiNote: evalResult.reason,
+        likes: 1,
+        likedByMe: true,
+        comments: [],
+        officialStatus: category === 'Anti Ragging' ? 'Received • Under Official Review' : null
+      };
+
+      appState.posts.unshift(newPost);
+      textarea.value = '';
+      removeAttachedImage();
+      clearComposerAiReview();
+
+      renderAll();
+      refreshIcons();
+
+      if (category === 'Anti Ragging') {
+        showToast('Confidential Report Submitted', 'Encrypted and routed to VIIT Anti-Ragging Officials.', 'rose');
+        document.getElementById('officials-section').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        showToast('Moment Published!', `AI Guardian verified your post (${evalResult.score}/100).`, 'emerald');
+      }
+    }
+
+    // =========================================================================
+    // 7. PRIVACY & FEED RENDERING
+    // =========================================================================
+    function canUserViewPostInFeed(post) {
+      // Anti Ragging posts are strictly hidden from the public student feed
+      return post.category !== 'Anti Ragging';
+    }
+
+    function canUserViewConfidentialReport(post) {
+      if (post.category !== 'Anti Ragging') return false;
+      if (appState.officialMode) return true;
+      return appState.user && post.authorRoll === appState.user.roll;
+    }
+
+    function renderZoneStrip() {
+      const container = document.getElementById('zone-strip');
+      if (!container) return;
+
+      container.innerHTML = VIIT_ZONES.map(zone => {
+        const isSelected = appState.selectedZone === zone.id;
+        const count = appState.posts.filter(p => p.zoneId === zone.id && canUserViewPostInFeed(p)).length;
+        return `
+          <button type="button" onclick="selectZone('${zone.id}')" class="touch-lift flex flex-col items-start rounded-2xl border p-3.5 text-left transition ${
+            isSelected
+              ? 'aesthetic-pill border-transparent text-white'
+              : 'border-white/90 bg-white/80 text-indigo-950 shadow-sm hover:border-indigo-200 hover:bg-white'
+          }">
+            <div class="flex w-full items-center justify-between">
+              <span class="rounded-lg px-2 py-0.5 font-mono text-[10px] font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700'}">${escapeHtml(zone.code)}</span>
+              <span class="text-[11px] font-semibold ${isSelected ? 'text-white/90' : 'text-slate-500'}">${count} ${count === 1 ? 'post' : 'posts'}</span>
+            </div>
+            <p class="mt-2.5 text-xs font-bold leading-snug">${escapeHtml(zone.name)}</p>
+            <p class="mt-0.5 line-clamp-1 text-[10px] ${isSelected ? 'text-white/85' : 'text-slate-500'}">${escapeHtml(zone.desc)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      if (!container) return;
+
+      const publicCats = FEED_CATEGORIES.filter(c => c !== 'Anti Ragging');
+      container.innerHTML = publicCats.map(cat => {
+        const active = appState.selectedCategory === cat;
+        return `
+          <button type="button" onclick="selectCategory('${cat}')" class="rounded-xl px-3 py-1 text-xs font-bold transition ${
+            active
+              ? 'bg-indigo-950 text-white shadow-sm'
+              : 'bg-white/80 text-slate-600 hover:bg-white hover:text-indigo-950'
+          }">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      appState.selectedCategory = cat;
+      renderCategoryFilters();
+      renderFeed();
+    }
+
+    function toggleLikePost(postId) {
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.likedByMe = !post.likedByMe;
+      post.likes += post.likedByMe ? 1 : -1;
+      renderFeed();
+      refreshIcons();
+    }
+
+    function handleAddComment(event, postId) {
+      event.preventDefault();
+      const input = document.getElementById(`comment-input-${postId}`);
+      if (!input || !appState.user) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      post.comments.push({
+        author: `${appState.user.name} (${appState.user.dept.split('•')[0].trim()})`,
+        text
+      });
+      renderFeed();
+      refreshIcons();
+    }
+
+    function renderFeed() {
+      const feedList = document.getElementById('feed-list');
+      if (!feedList) return;
+
+      const publicPosts = appState.posts.filter(canUserViewPostInFeed);
+      const filtered = publicPosts.filter(p => {
+        const zoneOk = appState.selectedZone === 'all' || p.zoneId === appState.selectedZone;
+        const catOk = appState.selectedCategory === 'All' || p.category === appState.selectedCategory;
+        return zoneOk && catOk;
+      });
+
+      // Update summary stats
+      document.getElementById('stat-verified-count').textContent = `${publicPosts.length} Verified Posts`;
+      const avg = publicPosts.length
+        ? Math.round(publicPosts.reduce((acc, p) => acc + p.aiScore, 0) / publicPosts.length)
+        : 90;
+      document.getElementById('stat-avg-score').textContent = `Avg AI Score: ${avg}/100`;
+
+      const activeZoneObj = VIIT_ZONES.find(z => z.id === appState.selectedZone);
+      document.getElementById('feed-subtitle').textContent = activeZoneObj
+        ? `Filtered by ${activeZoneObj.name} (${activeZoneObj.code})`
+        : "Showing all verified student posts across Vignan's IIT Duvvada";
+
+      if (filtered.length === 0) {
+        feedList.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-indigo-200 bg-white/60 p-8 text-center">
+            <p class="text-sm font-bold text-indigo-950">No campus moments in this filter yet</p>
+            <p class="mt-1 text-xs text-slate-500">Be the first to share a helpful update for this VIIT block!</p>
+          </div>
+        `;
+        return;
+      }
+
+      feedList.innerHTML = filtered.map(post => {
+        const zone = VIIT_ZONES.find(z => z.id === post.zoneId) || VIIT_ZONES[0];
+        const initials = post.authorName.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+
+        return `
+          <article class="rounded-2xl border border-white/95 bg-white/85 p-4 shadow-sm transition hover:bg-white sm:p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="aesthetic-pill flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-xs font-bold text-white">
+                  ${escapeHtml(initials)}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h3 class="text-sm font-bold text-indigo-950">${escapeHtml(post.authorName)}</h3>
+                    <span class="rounded-md bg-indigo-50 px-2 py-0.5 font-mono text-[10px] font-bold text-indigo-700">${escapeHtml(post.authorRoll)}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(post.authorDept)} • ${escapeHtml(post.timestamp)}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-teal-800">
+                  AI ${post.aiScore}/100
+                </span>
+                <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold text-indigo-800">
+                  ${escapeHtml(zone.code)} • ${escapeHtml(post.category)}
+                </span>
+              </div>
+            </div>
+
+            <p class="mt-3.5 text-sm leading-relaxed text-slate-800">${escapeHtml(post.content)}</p>
+
+            ${post.imageDataUrl ? `
+              <div class="mt-3.5 overflow-hidden rounded-2xl border border-indigo-100/80 bg-slate-50">
+                <button
+                  type="button"
+                  onclick="openImageLightbox(${JSON.stringify(post.imageDataUrl)}, ${JSON.stringify(post.imageCaption || post.content)})"
+                  class="group relative block w-full overflow-hidden text-left focus:outline-none"
+                >
+                  <img
+                    src="${escapeHtml(post.imageDataUrl)}"
+                    alt="${escapeHtml(post.imageCaption || 'Campus upload')}"
+                    onerror="this.onerror=null;this.src='https://placehold.co/800x450/eef2ff/3730a3?text=VIIT+Campus+Snapshot';"
+                    class="max-h-80 w-full object-cover transition duration-300 group-hover:scale-[1.015]"
+                  />
+                  <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-indigo-950/75 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                    <i data-lucide="maximize-2" class="h-3 w-3"></i>
+                    <span>Expand Photo</span>
+                  </span>
+                </button>
+                ${post.imageCaption ? `
+                  <div class="border-t border-indigo-100/70 bg-white/80 px-3.5 py-2 text-[11px] font-medium text-slate-600">
+                    📸 ${escapeHtml(post.imageCaption)}
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            <!-- Reactions & Quick Reply Bar -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-indigo-50 pt-3">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleLikePost('${post.id}')" class="touch-lift inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                  post.likedByMe
+                    ? 'bg-rose-100 text-rose-700'
+                    : 'bg-slate-100/80 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
+                }">
+                  <i data-lucide="heart" class="h-3.5 w-3.5"></i>
+                  <span>${post.likes} Helpful</span>
+                </button>
+                <span class="text-[11px] text-slate-400">${post.comments.length} ${post.comments.length === 1 ? 'reply' : 'replies'}</span>
+              </div>
+
+              <form onsubmit="handleAddComment(event, '${post.id}')" class="flex flex-1 items-center gap-1.5 sm:max-w-xs">
+                <input type="text" id="comment-input-${post.id}" placeholder="Write a kind reply..." class="w-full rounded-xl border border-indigo-100 bg-slate-50/80 px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none" />
+                <button type="submit" class="rounded-xl bg-indigo-950 px-3 py-1.5 text-xs font-bold text-white hover:bg-indigo-800">Reply</button>
+              </form>
+            </div>
+
+            ${post.comments.length > 0 ? `
+              <div class="mt-3 space-y-1.5 rounded-xl bg-indigo-50/50 p-3">
+                ${post.comments.map(c => `
+                  <div class="text-xs">
+                    <span class="font-bold text-indigo-950">${escapeHtml(c.author)}:</span>
+                    <span class="text-slate-700">${escapeHtml(c.text)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. OFFICIALS SPACE & CONFIDENTIAL ANTI-RAGGING REPORTS
+    // =========================================================================
+    function toggleOfficialMode() {
+      appState.officialMode = !appState.officialMode;
+      renderOfficialsSection();
+      refreshIcons();
+      showToast(
+        appState.officialMode ? 'Verified Official Mode Enabled' : 'Student Privacy View Active',
+        appState.officialMode
+          ? 'Viewing all encrypted Anti Ragging reports submitted across VIIT.'
+          : 'Only your own confidential submissions are visible.',
+        appState.officialMode ? 'amber' : 'indigo'
+      );
+    }
+
+    function acknowledgeReport(postId) {
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.officialStatus = 'Acknowledged • Anti-Ragging Squad Alerted';
+      renderOfficialsSection();
+      refreshIcons();
+      showToast('Status Updated', 'Student notified of Anti-Ragging Squad action.', 'emerald');
+    }
+
+    function renderOfficialsSection() {
+      const controls = document.getElementById('official-access-controls');
+      const list = document.getElementById('confidential-reports-list');
+      if (!controls || !list) return;
+
+      controls.innerHTML = `
+        <button type="button" onclick="toggleOfficialMode()" class="touch-lift inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-bold transition ${
+          appState.officialMode
+            ? 'border-amber-300 bg-amber-100 text-amber-950'
+            : 'border-indigo-200 bg-white/90 text-indigo-900 hover:bg-indigo-50'
+        }">
+          <i data-lucide="${appState.officialMode ? 'shield-check' : 'key-round'}" class="h-3.5 w-3.5"></i>
+          <span>${appState.officialMode ? 'Exit Official Portal View' : 'Preview Official Portal View'}</span>
+        </button>
+      `;
+
+      const visibleReports = appState.posts.filter(canUserViewConfidentialReport);
+
+      if (visibleReports.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-2xl border border-rose-200/70 bg-rose-50/50 p-4 text-xs text-slate-700">
+            <p class="font-bold text-rose-950">Your Confidential Vault is Clear</p>
+            <p class="mt-1">You have no active Anti Ragging reports. If you ever feel unsafe, select <strong>Anti Ragging (Confidential)</strong> in the composer above—your report stays completely hidden from other students.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = visibleReports.map(rep => {
+        const zone = VIIT_ZONES.find(z => z.id === rep.zoneId) || VIIT_ZONES[0];
+        return `
+          <div class="rounded-2xl border border-rose-200/90 bg-gradient-to-r from-rose-50/90 to-amber-50/70 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-lg bg-rose-600 px-2.5 py-0.5 text-[10px] font-bold text-white">CONFIDENTIAL • ${escapeHtml(zone.code)}</span>
+                <span class="text-xs font-bold text-rose-950">${escapeHtml(rep.authorName)} (${escapeHtml(rep.authorRoll)})</span>
+              </div>
+              <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-amber-800 shadow-sm">
+                ${escapeHtml(rep.officialStatus || 'Encrypted & Routed')}
+              </span>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-800">${escapeHtml(rep.content)}</p>
+            ${rep.imageDataUrl ? `
+              <div class="mt-3 overflow-hidden rounded-2xl border border-rose-200/80 bg-white/80">
+                <button
+                  type="button"
+                  onclick="openImageLightbox(${JSON.stringify(rep.imageDataUrl)}, ${JSON.stringify(rep.imageCaption || 'Confidential Visual Evidence')})"
+                  class="group relative block w-full overflow-hidden text-left"
+                >
+                  <img
+                    src="${escapeHtml(rep.imageDataUrl)}"
+                    alt="Confidential report visual evidence"
+                    class="max-h-64 w-full object-cover transition duration-300 group-hover:scale-[1.01]"
+                  />
+                  <span class="absolute bottom-2 right-2 rounded-full bg-rose-950/80 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md">
+                    Inspect Evidence
+                  </span>
+                </button>
+              </div>
+            ` : ''}
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span>Submitted ${escapeHtml(rep.timestamp)} • Visible only to Author &amp; VIIT Anti-Ragging Committee</span>
+              ${appState.officialMode ? `
+                <button type="button" onclick="acknowledgeReport('${rep.id}')" class="rounded-xl bg-indigo-950 px-3 py-1 font-bold text-white hover:bg-indigo-800">
+                  Mark Patrol Dispatched
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE VIIT DUVVADA GOOGLE MAP & GPS TELEMETRY
+    // =========================================================================
+    function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371e3;
+      const p1 = lat1 * Math.PI / 180;
+      const p2 = lat2 * Math.PI / 180;
+      const dp = (lat2 - lat1) * Math.PI / 180;
+      const dl = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dp / 2) * Math.sin(dp / 2) +
+                Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return Math.round(R * c);
+    }
+
+    function updateMapForZone(zoneId) {
+      const zone = VIIT_ZONES.find(z => z.id === zoneId);
+      const lat = zone ? zone.lat : 17.7101;
+      const lng = zone ? zone.lng : 83.1656;
+
+      document.getElementById('map-selected-code').textContent = zone ? zone.code : 'VIIT-ALL';
+      document.getElementById('map-selected-title').textContent = zone ? zone.name : "Vignan's IIT Central Campus";
+      document.getElementById('map-selected-desc').textContent = zone
+        ? zone.desc
+        : 'Beside VSEZ, Kapuluppada / Duvvada, Visakhapatnam, Andhra Pradesh 530049.';
+      document.getElementById('map-target-coords').textContent = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
+
+      const iframe = document.getElementById('viit-map-iframe');
+      if (iframe) {
+        iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&z=18&output=embed`;
+      }
+
+      const extLink = document.getElementById('external-maps-link');
+      if (extLink) {
+        extLink.href = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+      }
+
+      if (appState.userGps) {
+        const dist = calculateDistanceMeters(appState.userGps.lat, appState.userGps.lng, lat, lng);
+        document.getElementById('user-gps-distance').textContent = dist > 1000
+          ? `${(dist / 1000).toFixed(2)} km away`
+          : `${dist} meters away`;
+      }
+    }
+
+    function simulateCampusBeacon() {
+      appState.userGps = { lat: 17.7104, lng: 83.1658 };
+      document.getElementById('user-gps-coords').textContent = '17.7104° N, 83.1658° E';
+      document.getElementById('gps-status-text').textContent = 'Duvvada Campus Wi-Fi/GPS Beacon locked — inside VIIT main quadrangle';
+      updateMapForZone(appState.selectedZone);
+      showToast('Campus Beacon Locked', 'Live GPS coordinates synced to VIIT Duvvada.', 'emerald');
+    }
+
+    function locateUserGPS() {
+      const statusEl = document.getElementById('gps-status-text');
+      statusEl.textContent = 'Requesting high-accuracy GPS fix...';
+
+      if (!navigator.geolocation) {
+        simulateCampusBeacon();
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const { latitude, longitude } = pos.coords;
+          appState.userGps = { lat: latitude, lng: longitude };
+          document.getElementById('user-gps-coords').textContent = `${latitude.toFixed(4)}° N, ${longitude.toFixed(4)}° E`;
+          statusEl.textContent = 'Live device GPS locked and synced with Duvvada campus telemetry';
+          updateMapForZone(appState.selectedZone);
+          showToast('GPS Pinpointed', 'Your live coordinates have been updated.', 'emerald');
+        },
+        () => {
+          simulateCampusBeacon();
+        },
+        { enableHighAccuracy: true, timeout: 5000 }
+      );
+    }
+
+    // =========================================================================
+    // 10. LOGIN ZONES PREVIEW & AMBIENT PARTICLE BACKGROUND
+    // =========================================================================
+    function renderLoginZonesList() {
+      const list = document.getElementById('login-zones-list');
+      if (!list) return;
+      list.innerHTML = VIIT_ZONES.slice(0, 4).map(z => `
+        <div class="flex items-center justify-between rounded-2xl border border-white/90 bg-white/75 px-3.5 py-2.5 text-xs shadow-sm">
+          <div>
+            <p class="font-bold text-indigo-950">${escapeHtml(z.name)}</p>
+            <p class="text-[11px] text-slate-500">${escapeHtml(z.desc)}</p>
+          </div>
+          <span class="rounded-lg bg-indigo-50 px-2 py-0.5 font-mono text-[10px] font-bold text-indigo-700">${escapeHtml(z.code)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderZoneStrip();
+      renderCategoryFilters();
+      renderFeed();
+      renderOfficialsSection();
+      updateMapForZone(appState.selectedZone);
+    }
+
+    function initAmbientCanvas() {
+      const canvas = document.getElementById('live-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.5 + Math.random() * 2.5,
+        dx: (Math.random() - 0.5) * 0.35,
+        dy: (Math.random() - 0.5) * 0.35,
+        color: ['rgba(99,102,241,0.22)', 'rgba(236,72,153,0.20)', 'rgba(20,184,166,0.20)'][Math.floor(Math.random() * 3)]
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.dx;
+          p.y += p.dy;
+          if (p.x < 0 || p.x > width) p.dx *= -1;
+          if (p.y < 0 || p.y > height) p.dy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLoginZonesList();
+      initAmbientCanvas();
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>
